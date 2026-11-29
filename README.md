@@ -12,7 +12,7 @@ A ground-up rebuild of my portfolio with a cleaner codebase and the same identit
 
 - **Hero** — intro, rotating job titles, and social links
 - **About** — bio and stats
-- **Experience** — my frontend training at Elmo Tech (Mansoura), working on Baytfolio
+- **Experience** — my professional journey so far
 - **Skills** — 19 technologies in foldable category groups
 - **Projects** — selected work with live demos and source links
 - **Contact** — info and a working contact form (EmailJS)
