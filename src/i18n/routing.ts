@@ -6,4 +6,8 @@ export const routing = defineRouting({
 
   // Used when no locale matches
   defaultLocale: "en",
+
+  // Always land on the default locale (English) instead of
+  // guessing from the visitor's browser language
+  localeDetection: false,
 });
