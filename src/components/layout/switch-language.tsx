@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { routing } from "@/i18n/routing";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 
 const flagFor = (loc: string) => {
 	if (loc === "en") return <US className="w-4.5 h-auto shrink-0" />;
@@ -16,7 +16,6 @@ const flagFor = (loc: string) => {
 };
 
 const SwitchLanguage = () => {
-	const router = useRouter();
 	const pathname = usePathname() || "/";
 	const currentLocale = useLocale();
 	const t1 = useTranslations("Header");
@@ -24,12 +23,18 @@ const SwitchLanguage = () => {
 	const [open, setOpen] = useState(false);
 	const ref = useRef<HTMLDivElement | null>(null);
 
+	// A locale switch must be a full page load, not a soft navigation:
+	// with Cache Components the soft navigation swaps the URL and the
+	// layout's lang/dir but keeps serving the previous locale's page
+	// content until a manual refresh. A hard navigation renders the new
+	// locale on the server and lets the swarm build it fresh, exactly
+	// like a first visit.
 	const changeLocale = useCallback(
 		(locale: string) => {
-			router.push(pathname, { locale });
 			setOpen(false);
+			window.location.assign(getPathname({ href: pathname, locale }));
 		},
-		[pathname, router],
+		[pathname],
 	);
 
 	useEffect(() => {
